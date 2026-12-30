@@ -1,0 +1,25 @@
+# Kết quả npm test sau khi thêm test mới, TRƯỚC khi sửa server/index.js
+
+ℹ tests 30
+ℹ suites 3
+ℹ pass 26
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+✖ rejects malformed, empty, null, non-object, and missing-field bodies on POST /api/bookings without crashing
+  [TypeError [Error]: fetch failed]
+  [cause]: Error [SocketError]: other side closed (code: UND_ERR_SOCKET)
+
+✖ rejects malformed, null, and non-object bodies on cancel without crashing (PATCH and POST)
+  [TypeError [Error]: fetch failed]
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:50042
+
+✖ rejects malformed, empty, null, non-object, and missing-field bodies on reschedule without crashing
+  [TypeError [Error]: fetch failed]
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:50042
+
+✖ accepts empty or {} body on cancel as default single scope without crashing
+  [TypeError [Error]: fetch failed]
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:50042

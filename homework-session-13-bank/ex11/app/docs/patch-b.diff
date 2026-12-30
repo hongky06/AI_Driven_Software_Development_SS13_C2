@@ -1,0 +1,14 @@
+--- a/server/index.js
++++ b/server/index.js
+@@ -276,6 +276,11 @@
+       return send(response, 409, {error: 'Không thể đổi giờ lịch đã bắt đầu hoặc đã qua'});
+     }
+ 
++    const clash = db
++      .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND id != ? AND start_time < ? AND end_time > ?')
++      .get(existing.roomId, existing.date, bookingId, endTime, startTime);
++    if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
++
+     db.prepare('UPDATE bookings SET start_time = ?, end_time = ? WHERE id = ?').run(startTime, endTime, bookingId);
+     return send(response, 200, {ok: true, id: bookingId, startTime, endTime});
+   }
